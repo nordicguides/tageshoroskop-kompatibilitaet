@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sternzeichen-Kompatibilität: eine Orientierung nach Element und Qualität – TagesHoroskop-App</title>
+<meta name="description" content="Ein einfacher Vergleich zweier Sternzeichen nach Element und Qualität. Als Spiel und Orientierung gekennzeichnet, ohne erfundene Prozentwerte oder Statistiken.">
+<meta name="robots" content="index, follow">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top"><div class="inner"><p class="brand"><a href="https://tageshoroskopapp.de/">TagesHoroskop-App</a></p><p class="tag">Kompatibilität (Spiel und Orientierung)</p></div></header>
+<main class="inner">
+<h1>Sternzeichen-Kompatibilität: Spiel und Orientierung</h1>
+<p class="dek">Wähle zwei Sonnenzeichen. Der Vergleich beschreibt nur traditionelle Zuordnungen von Element und Qualität – ohne Punkte, Prozente oder Beziehungsprognose.</p>
+
+<p class="hint">Das ist ein Spiel zur Orientierung, keine wissenschaftliche Statistik und keine Vorhersage für eine Beziehung. Ein echtes Beziehungshoroskop beruht auf zwei vollständigen Geburtshoroskopen mit Datum, Uhrzeit und Ort – nicht nur auf zwei Sonnenzeichen.</p>
+<form id="f" class="tool two" onsubmit="return false">
+<label>Erstes Sternzeichen
+<select id="a"></select>
+</label>
+<label>Zweites Sternzeichen
+<select id="b"></select>
+</label>
+<button type="button" id="go">Vergleich anzeigen</button>
+</form>
+<div class="out" id="out"></div>
+
+<p>Sonnenzeichen-Vergleiche sind beliebt, aber sie bleiben grob. Ein Tageshoroskop auf <a href="https://tageshoroskopapp.de/">TagesHoroskop-App</a> richtet sich allgemein an alle Menschen mit demselben Sonnenzeichen. Es ist keine persönliche Vorhersage. Erst recht kann der Vergleich zweier Sonnenzeichen keine konkrete Beziehung abbilden.</p>
+<h2>Was hier verglichen wird</h2>
+<p>Der Rechner nutzt nur die auf der Seite genannten Zuordnungen: die vier Elemente Feuer, Erde, Luft und Wasser sowie die Qualitäten kardinal, fix und beweglich. Er beschreibt, ob zwei Zeichen dasselbe Element oder dieselbe Qualität teilen – in Worten, ohne erfundene Statistik.</p>
+<h2>Was hier nicht behauptet wird</h2>
+<ul><li>Es gibt keine Kompatibilitätsprozentzahl und keine Rangliste der Paare.</li><li>Es wird nicht behauptet, welche Zeichen „zusammenpassen“ oder „nicht zusammenpassen“.</li><li>Ein Beziehungshoroskop, wie es auf TagesHoroskop-App als PDF angeboten wird, braucht die Geburtsdaten zweier Personen – Datum, möglichst Uhrzeit und Ort.</li><li>Deine Entscheidungen in einer Beziehung triffst du selbst.</li></ul>
+<p class="note">Dieses Werkzeug ist ausdrücklich als Spiel und Orientierung gekennzeichnet. Es wiederholt traditionelle typologische Zuordnungen und ersetzt weder ein Gespräch noch ein Geburtshoroskop.</p>
+</main>
+<footer class="inner"><a href="https://tageshoroskopapp.de/">TagesHoroskop-App</a> &middot; Kostenlose Tageshoroskope für alle 12 Sternzeichen</footer>
+<script>
+
+var SIGNS=[
+ {id:'widder',name:'Widder',glyph:'\u2648',sm:3,sd:21,em:4,ed:20,element:'Feuer',quality:'Kardinal',ruler:'Mars'},
+ {id:'stier',name:'Stier',glyph:'\u2649',sm:4,sd:21,em:5,ed:21,element:'Erde',quality:'Fix',ruler:'Venus'},
+ {id:'zwillinge',name:'Zwillinge',glyph:'\u264A',sm:5,sd:22,em:6,ed:21,element:'Luft',quality:'Beweglich',ruler:'Merkur'},
+ {id:'krebs',name:'Krebs',glyph:'\u264B',sm:6,sd:22,em:7,ed:22,element:'Wasser',quality:'Kardinal',ruler:'Mond'},
+ {id:'loewe',name:'L\u00f6we',glyph:'\u264C',sm:7,sd:23,em:8,ed:22,element:'Feuer',quality:'Fix',ruler:'Sonne'},
+ {id:'jungfrau',name:'Jungfrau',glyph:'\u264D',sm:8,sd:23,em:9,ed:22,element:'Erde',quality:'Beweglich',ruler:'Merkur'},
+ {id:'waage',name:'Waage',glyph:'\u264E',sm:9,sd:23,em:10,ed:22,element:'Luft',quality:'Kardinal',ruler:'Venus'},
+ {id:'skorpion',name:'Skorpion',glyph:'\u264F',sm:10,sd:23,em:11,ed:21,element:'Wasser',quality:'Fix',ruler:'Pluto'},
+ {id:'schuetze',name:'Sch\u00fctze',glyph:'\u2650',sm:11,sd:22,em:12,ed:21,element:'Feuer',quality:'Beweglich',ruler:'Jupiter'},
+ {id:'steinbock',name:'Steinbock',glyph:'\u2651',sm:12,sd:22,em:1,ed:19,element:'Erde',quality:'Kardinal',ruler:'Saturn'},
+ {id:'wassermann',name:'Wassermann',glyph:'\u2652',sm:1,sd:20,em:2,ed:18,element:'Luft',quality:'Fix',ruler:'Uranus'},
+ {id:'fische',name:'Fische',glyph:'\u2653',sm:2,sd:19,em:3,ed:20,element:'Wasser',quality:'Beweglich',ruler:'Neptun'}
+];
+function md(m,d){return m*100+d}
+function signFromDate(month,day){
+  var n=md(month,day);
+  for(var i=0;i<SIGNS.length;i++){
+    var s=SIGNS[i], a=md(s.sm,s.sd), b=md(s.em,s.ed);
+    if(a<=b){ if(n>=a && n<=b) return s; }
+    else { if(n>=a || n<=b) return s; }
+  }
+  return null;
+}
+function isCusp(month,day,s){
+  if(!s) return false;
+  return (month===s.sm && day===s.sd) || (month===s.em && day===s.ed);
+}
+function dateLabel(s){
+  var months=['','Januar','Februar','M\u00e4rz','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+  return s.sd+'. '+months[s.sm]+' \u2013 '+s.ed+'. '+months[s.em];
+}
+function signUrl(s){return 'https://tageshoroskopapp.de/horoskop/'+s.id+'/tageshoroskop'}
+function $(id){return document.getElementById(id)}
+function fillSignSelect(id, selected){
+  var el=$(id); if(!el) return;
+  el.innerHTML='';
+  SIGNS.forEach(function(s){
+    var o=document.createElement('option');
+    o.value=s.id; o.textContent=s.glyph+' '+s.name;
+    if(selected && selected===s.id) o.selected=true;
+    el.appendChild(o);
+  });
+}
+function findSign(id){for(var i=0;i<SIGNS.length;i++) if(SIGNS[i].id===id) return SIGNS[i]; return null}
+
+function pairNote(e1,e2){
+  if(e1===e2) return 'Beide Zeichen gehören zum Element '+e1+'. In der traditionellen Zuordnung teilen sie eine ähnliche elementare Grundstimmung.';
+  var set=[e1,e2].sort().join('+');
+  var map={
+    'Feuer+Luft':'Feuer und Luft werden in der traditionellen Lehre oft als einander ergänzend beschrieben: beide sind eher beweglich und nach außen gerichtet, aber auf unterschiedliche Weise.',
+    'Erde+Wasser':'Erde und Wasser werden in der traditionellen Lehre oft als einander ergänzend beschrieben: beide gelten als eher fest und nach innen oder auf das Konkrete bezogen.',
+    'Erde+Feuer':'Feuer und Erde gelten traditionell als unterschiedliche Tempi: das eine eher anstoßend, das andere eher sichernd. Das ist eine typologische Bemerkung, kein Urteil über zwei Menschen.',
+    'Feuer+Wasser':'Feuer und Wasser gelten traditionell als gegensätzliche Qualitäten von Tempo und Gefühl. Ob das reibt oder anregt, sagt ein Sonnenzeichenvergleich nicht zuverlässig.',
+    'Luft+Wasser':'Luft und Wasser gelten traditionell als unterschiedliche Schwerpunkte: das eine eher gedanklich, das andere eher gefühlsmäßig. Auch das bleibt eine grobe Typologie.',
+    'Erde+Luft':'Erde und Luft gelten traditionell als unterschiedliche Schwerpunkte: das eine eher konkret, das andere eher gedanklich. Ein Sonnenzeichenvergleich ersetzt kein Gespräch und keine gemeinsame Erfahrung.'
+  };
+  return map[set]||'Die beiden Elemente unterscheiden sich. Was das in einer konkreten Beziehung bedeutet, lässt sich aus zwei Sonnenzeichen allein nicht ableiten.';
+}
+function qualityNote(q1,q2){
+  var expl={Kardinal:'kardinal (beginnt und stößt an)',Fix:'fix (hält fest und vertieft)',Beweglich:'beweglich (passt sich an und verbindet)'};
+  if(q1===q2) return 'Beide Zeichen haben die Qualität '+q1+' – '+expl[q1]+'. Ein ähnlicher Handlungsstil kann sich vertraut anfühlen, kann aber auch denselben Schwerpunkt verdoppeln.';
+  return 'Die Qualitäten unterscheiden sich: das eine Zeichen ist '+expl[q1]+', das andere '+expl[q2]+'. Traditionell beschreibt das einen unterschiedlichen Rhythmus, kein besseres oder schlechteres Paar.';
+}
+function run(){
+  var s1=findSign($('a').value), s2=findSign($('b').value);
+  if(!s1||!s2) return;
+  var html='<div class="cards">';
+  html+='<div class="c"><span>Erstes Zeichen</span><b>'+s1.glyph+' '+s1.name+'</b><small>'+s1.element+', '+s1.quality+', '+s1.ruler+'</small></div>';
+  html+='<div class="c"><span>Zweites Zeichen</span><b>'+s2.glyph+' '+s2.name+'</b><small>'+s2.element+', '+s2.quality+', '+s2.ruler+'</small></div>';
+  html+='</div>';
+  if(s1.id===s2.id) html+='<p>Du hast zweimal dasselbe Sonnenzeichen gewählt. Zwei Menschen mit demselben Sonnenzeichen teilen diesen einen Punkt – und unterscheiden sich trotzdem in Mond, Aszendent und dem Rest der Karte.</p>';
+  html+='<p>'+pairNote(s1.element,s2.element)+'</p>';
+  html+='<p>'+qualityNote(s1.quality,s2.quality)+'</p>';
+  html+='<p>Keine Punktzahl, kein Prozentwert und keine Rangfolge: dieser Vergleich bleibt bewusst qualitativ. Lies die kostenlosen Tageshoroskope für <a href="'+signUrl(s1)+'">'+s1.name+'</a> und <a href="'+signUrl(s2)+'">'+s2.name+'</a> auf <a href="https://tageshoroskopapp.de/">TagesHoroskop-App</a>.</p>';
+  $('out').innerHTML=html;
+}
+fillSignSelect('a','loewe');
+fillSignSelect('b','wassermann');
+$('a').addEventListener('change',run);
+$('b').addEventListener('change',run);
+$('go').onclick=run;
+run();
+
+</script>
+</body>
+</html>
